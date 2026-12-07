@@ -100,6 +100,7 @@ export default function ProfileSwitcher({ initial = 'tofen' }: ProfileSwitcherPr
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', active);
     document.title = profile.pageTitle;
+    document.querySelector('link[data-favicon]')?.setAttribute('href', `/favicon-${active}.svg`);
     if (location.pathname !== profile.path) history.replaceState(null, '', profile.path);
     window.dispatchEvent(new CustomEvent('profile:changed', { detail: active }));
     isFirstLoad.current = false;
